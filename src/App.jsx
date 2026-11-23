@@ -27,8 +27,7 @@ function friendlyError(err) {
            "which disables it.";
   if (/No rsIDs found/i.test(m)) return m; // already friendly
   if (/variant_logic|Pyodide|pyodide/i.test(m))
-    return "Couldn't start the Python engine. Check your connection (Pyodide " +
-           "loads once from a CDN) and reload.";
+    return "Couldn't start the Python engine. Reload and try again.";
   return `Couldn't finish: ${m}`;
 }
 
@@ -45,16 +44,9 @@ function Bases({ seq }) {
   );
 }
 
+/** SheetJS is bundled with the app and loaded only when exporting. */
 async function loadXLSX() {
-  if (window.XLSX) return window.XLSX;
-  await new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
-    s.onload = resolve;
-    s.onerror = () => reject(new Error("could not load the Excel library"));
-    document.head.appendChild(s);
-  });
-  return window.XLSX;
+  return await import("xlsx");
 }
 
 export default function App() {

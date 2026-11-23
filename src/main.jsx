@@ -10,8 +10,8 @@ if (window.__TAURI_INTERNALS__) {
     const a = e.target.closest && e.target.closest('a[href^="https://"]');
     if (!a) return;
     e.preventDefault();
-    import("@tauri-apps/api/core").then(({ invoke }) =>
-      invoke("open_link", { url: a.href }).catch(() => {}),
+    import("@tauri-apps/plugin-opener").then(({ openUrl }) =>
+      openUrl(a.href).catch(() => {}),
     );
   });
 }

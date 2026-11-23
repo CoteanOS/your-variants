@@ -152,7 +152,7 @@ its access logs.
 - Toggle homozygous-only. Hide 0-star (no-criteria) entries, on by default.
 - The list renders up to 300 cards to stay fast. Export always uses the full
   filtered set.
-- Export to `.xlsx` (SheetJS, loaded on demand).
+- Export to `.xlsx` (SheetJS, bundled and loaded only when you export).
 
 ---
 
@@ -164,10 +164,10 @@ npm run dev      # start the dev server, then open the printed localhost URL
 npm run build    # production build to dist/
 ```
 
-You need `public/clinvar.sqlite` present for matching to work (see below). At
-runtime the app also loads Pyodide, and (only on export) SheetJS, from CDNs.
-Fonts come from Google Fonts. Those requests fetch code and fonts. They do not
-send your genotype or variant data.
+You need `public/clinvar.sqlite` present for matching to work (see below).
+Pyodide and SheetJS are installed from npm and served from the app's own files.
+`npm run dev` and `npm run build` copy Pyodide into `public/pyodide` first. The
+only outside request is for Google Fonts, and it sends none of your data.
 
 Run `npm install` once per copy of the project, and again when dependencies
 change.
@@ -239,7 +239,8 @@ What is different from the web version:
 - The Gemini key is stored in the operating system keychain, not in a file. Click "Set AI key" in the header and paste your own key.
 - AI requests go from the Rust side directly to Gemini. There is no proxy and no server.
 - Links to NCBI open in your normal browser.
-- Pyodide still loads from its CDN, so the first launch needs an internet connection.
+- Pyodide and SheetJS are bundled, so after the database download the app works offline. Only the AI features need a connection.
+- The app runs in the macOS sandbox. It can read the file you choose, save exports to Downloads, and reach the network, nothing else. The entitlements are in `src-tauri/Entitlements.plist`.
 
 Your DNA file is read locally, exactly as in the web version. The download on first launch fetches the database only.
 
@@ -259,6 +260,16 @@ npx tauri dev
 The release on GitHub is signed and notarized by Apple, so it opens without warnings. macOS asks once for permission to read the saved key from the keychain. Choose Always Allow and it stops asking.
 
 A build you make yourself is not signed unless you have your own Apple Developer certificate. macOS will then warn that the developer is unidentified. Right-click the app and choose Open the first time.
+
+### Mac App Store build
+
+`src-tauri/tauri.appstore.conf.json` adds what the store needs on top of the normal config: App Store entitlements and the provisioning profile. Put the profile from your developer account at `src-tauri/embedded.provisionprofile` (it is git-ignored), then build with:
+
+```bash
+npx tauri build --bundles app --target universal-apple-darwin --config src-tauri/tauri.appstore.conf.json
+```
+
+The universal target needs both Rust targets: `rustup target add aarch64-apple-darwin x86_64-apple-darwin`.
 
 ### Where the desktop code lives
 

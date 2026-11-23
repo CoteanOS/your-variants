@@ -46,3 +46,9 @@ coverage/
 .env.local
 .env
 src-tauri/target/
+
+# copied from node_modules by scripts/copy-pyodide.mjs
+public/pyodide/
+
+# App Store provisioning profile, personal to the developer account
+*.provisionprofile

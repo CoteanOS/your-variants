@@ -69,28 +69,6 @@ fn has_api_key() -> bool {
     load_key().is_ok()
 }
 
-/// Open a web link in the user's normal browser. Only https links are allowed.
-#[tauri::command]
-fn open_link(url: String) -> Result<(), String> {
-    if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
-        return Err("Only https links can be opened.".to_string());
-    }
-    let mut cmd = if cfg!(target_os = "macos") {
-        let mut c = std::process::Command::new("open");
-        c.arg(&url);
-        c
-    } else if cfg!(target_os = "windows") {
-        let mut c = std::process::Command::new("rundll32");
-        c.args(["url.dll,FileProtocolHandler", &url]);
-        c
-    } else {
-        let mut c = std::process::Command::new("xdg-open");
-        c.arg(&url);
-        c
-    };
-    cmd.spawn().map(|_| ()).map_err(|e| e.to_string())
-}
-
 /// One request to one model. On failure returns the message and whether the
 /// failure is a busy or slow server, which is worth another try.
 async fn ask_model(
@@ -178,6 +156,7 @@ async fn explain(system: String, prompt: String) -> Result<String, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -192,7 +171,6 @@ pub fn run() {
             save_api_key,
             has_api_key,
             explain,
-            open_link,
             db::ensure_db,
             db::match_rsids
         ])

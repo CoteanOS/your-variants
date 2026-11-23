@@ -1,14 +1,14 @@
 /**
  * pyengine.js - loads Pyodide (Python in the browser) and runs variant_logic.py.
  *
- * No npm install: Pyodide is pulled from the CDN. If the version below 404s,
- * bump PYODIDE_VERSION to a current release (see pyodide.org/downloads).
+ * Pyodide is installed from npm and copied into public/pyodide by
+ * scripts/copy-pyodide.mjs, so the app serves it from its own files and needs
+ * no internet connection for it.
  *
  * variant_logic.py must live in public/ so it's fetchable at /variant_logic.py.
  */
 
-const PYODIDE_VERSION = "0.27.2";
-const CDN = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const PYODIDE_URL = "/pyodide/";
 
 let pyodidePromise = null;
 
@@ -26,9 +26,9 @@ function loadScript(src) {
 async function getPyodide() {
   if (!pyodidePromise) {
     pyodidePromise = (async () => {
-      await loadScript(CDN + "pyodide.js");
-      // window.loadPyodide is provided by the CDN script.
-      const py = await window.loadPyodide({ indexURL: CDN });
+      await loadScript(PYODIDE_URL + "pyodide.js");
+      // window.loadPyodide is provided by pyodide.js.
+      const py = await window.loadPyodide({ indexURL: PYODIDE_URL });
       const src = await fetch("/variant_logic.py").then((r) => {
         if (!r.ok) throw new Error("could not fetch /variant_logic.py");
         return r.text();

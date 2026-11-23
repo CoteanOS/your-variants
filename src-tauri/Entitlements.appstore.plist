@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Required for the Mac App Store. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Database download and Gemini requests. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Reading the DNA file the user picks or drops. -->
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
+	<!-- Saving the Excel export to Downloads. -->
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+	<!-- App Store only: ties the app to the developer team and its App ID. -->
+	<key>com.apple.application-identifier</key>
+	<string>ZS57C7455H.eu.coteanos.yourvariants</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>ZS57C7455H</string>
+</dict>
+</plist>
