@@ -18,6 +18,12 @@ describe("RichText", () => {
     expect(out).toContain('href="https://www.ncbi.nlm.nih.gov/clinvar/variation/9/"');
   });
 
+  it("links bare web addresses without the final full stop", () => {
+    const out = html("See the record at https://www.ncbi.nlm.nih.gov/clinvar/variation/9/.");
+    expect(out).toContain('<a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/9/"');
+    expect(out).toContain("</a>.");
+  });
+
   it("never renders HTML from the model", () => {
     const out = html('<img src=x onerror="alert(1)"> [x](javascript:alert(1))');
     expect(out).not.toContain("<img");

@@ -7,7 +7,7 @@
  * stray symbols. It never injects HTML, so model output cannot run code.
  */
 
-const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)\s]+\)|\*[^*\s][^*]*\*)/g;
+const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)\s]+\)|https:\/\/[^\s<>()]*[^\s<>().,;:!?]|\*[^*\s][^*]*\*)/g;
 
 function inline(text, keyBase) {
   return text.split(INLINE).filter(Boolean).map((part, i) => {
@@ -15,6 +15,7 @@ function inline(text, keyBase) {
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={key}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
     if (link) return <a key={key} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    if (/^https:\/\/\S+$/.test(part)) return <a key={key} href={part} target="_blank" rel="noopener noreferrer">{part}</a>;
     if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) return <em key={key}>{part.slice(1, -1)}</em>;
     return part.replace(/\*\*|__/g, "");
   });
