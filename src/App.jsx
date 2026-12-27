@@ -208,6 +208,7 @@ export default function App() {
                 onKeyDown={(e) => e.key === "Enter" && saveKey()} autoFocus />
               <button className="yv-keybtn" onClick={saveKey}>Save</button>
               <button className="yv-keybtn" onClick={() => setKeyPanel(false)}>Cancel</button>
+              <span className="yv-keyhint">In the EU, UK and Switzerland, use a key with billing enabled, as Google's terms require.</span>
             </span>
           )}
         </div>
@@ -436,7 +437,8 @@ html,body,#root{ margin:0; background:#0B0F12; min-height:100%; }
 .yv-name{ font-size:30px; font-weight:700; letter-spacing:-.01em; }
 .yv-keybtn{ margin-left:12px; font-size:11px; background:transparent; color:#5FE3C0; border:1px solid #2A5B50; border-radius:6px; padding:3px 10px; cursor:pointer; }
 .yv-keybtn:hover{ background:#12241F; border-color:#3FB68B; }
-.yv-keyrow{ display:inline-flex; gap:6px; margin-left:12px; align-items:center; }
+.yv-keyrow{ display:inline-flex; flex-wrap:wrap; max-width:520px; gap:6px; margin-left:12px; align-items:center; }
+.yv-keyhint{ flex-basis:100%; font-size:11px; color:#5E6B70; margin-top:4px; }
 .yv-keyin{ font-size:11px; background:#0B1416; color:#DCEFE9; border:1px solid #24343A; border-radius:6px; padding:3px 8px; width:220px; }
 .yv-keyin:focus{ outline:none; border-color:#3FB68B; }
 .yv-local{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);

@@ -25,7 +25,7 @@ The AI features are off until you add your own Google Gemini API key. When you u
 - **Explain:** sends public facts about one variant, such as its rsID, gene, ClinVar classification and condition. It does not send your genotype or your file.
 - **Trait questions:** send your question and your genotype at the few markers for that one trait. Nothing else from your file is sent.
 
-These requests go to Google under your own API key and your own agreement with Google. Google's terms and privacy policy apply to them. Google may keep and use this data under those terms, for example on the free tier. If you do not want that, do not use the AI features.
+These requests go to Google under your own API key and your own agreement with Google. Google's terms and privacy policy apply to them. How Google may keep and use this data depends on those terms and on where you are. Outside the EU, the UK and Switzerland, Google may use requests on its free tier to improve its products. Inside those regions, Google's paid-service data terms apply. If you do not want Google to receive this data, do not use the AI features.
 
 ## Data the developer receives
 
