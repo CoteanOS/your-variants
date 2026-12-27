@@ -2,6 +2,7 @@ import { useState } from "react";
 import { initDb, matchRsids } from "./clinvarClient.js";
 import { parse23andMe, classifyMatches } from "./pyengine.js";
 import TraitChat from "./TraitChat.jsx";
+import RichText from "./RichText.jsx";
 import {
   BASE, sigRank, sigColor, zygInfo, CAT_LABELS, sigCategory,
   confInfo, hasSignal, variantLink, clusterByArea, conditionArea,
@@ -377,7 +378,7 @@ export default function App() {
                     {st.error && <div className="yv-explain-err">Couldn't explain: {st.error}</div>}
                     {st.text && (
                       <div className="yv-explain-body">
-                        {st.text.split("\n").filter(Boolean).map((p, k) => <p key={k}>{p}</p>)}
+                        <RichText text={st.text} />
                         <div className="yv-explain-foot">AI-generated from public ClinVar/gnomAD data - not medical advice.</div>
                       </div>
                     )}
@@ -508,6 +509,10 @@ html,body,#root{ margin:0; background:#0B0F12; min-height:100%; }
 .yv-explain-err{ font-size:12px; color:#D9544D; margin-top:8px; }
 .yv-explain-body{ margin-top:10px; font-size:13.5px; line-height:1.5; color:#C7D2D6; }
 .yv-explain-body p{ margin:0 0 8px; }
+.rt-h{ font-weight:600; color:#E6EEF0; margin-top:12px !important; }
+.rt-li{ padding-left:14px; position:relative; }
+.rt-li::before{ content:"•"; position:absolute; left:2px; color:#5E6B70; }
+.yv-explain-body a, .tc-msg a{ color:#5FE3C0; }
 .yv-explain-foot{ font-size:11px; color:#5E6B70; font-style:italic; margin-top:6px; }
 .yv-sig{ margin-left:auto; font-size:11px; font-weight:500; border:1px solid; border-radius:999px; padding:2px 9px; }
 .yv-vname{ font-size:12.5px; color:var(--muted); margin-top:4px; word-break:break-word; }

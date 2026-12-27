@@ -24,7 +24,8 @@ Rules:
 - Do NOT diagnose. Do NOT say "you have" or "you carry" - you are not told the person's genotype and must not assume it.
 - Do NOT dramatize. No "cancer risk!" framing. Calibrate to what the classification and review status actually support.
 - Weigh the ClinVar review status: a 1-star single-submitter call is far weaker evidence than a 3-star expert-panel one. Say so when the status is low.
-- Keep it to a few short paragraphs. End by pointing to the ClinVar record for the source.`;
+- Keep it to a few short paragraphs. End by pointing to the ClinVar record for the source.
+- Write plain text paragraphs. No Markdown: no #, no asterisks, no link syntax. No dashes used as punctuation.`;
 
 /**
  * @param {object} v  a variant row from the app (public fields only)

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { askTrait } from "./askTrait.js";
+import RichText from "./RichText.jsx";
 
 /**
  * TraitChat — ask your genome a plain-English trait question.
@@ -53,7 +54,7 @@ export default function TraitChat({ genotypes }) {
       <div className="tc-log">
         {log.map((m, i) => (
           <div key={i} className={`tc-msg tc-${m.role}`}>
-            {m.text.split("\n").filter(Boolean).map((p, k) => <p key={k}>{p}</p>)}
+            <RichText text={m.text} />
           </div>
         ))}
         {busy && <div className="tc-msg tc-sofia tc-typing">Sofia is checking your variants…</div>}
