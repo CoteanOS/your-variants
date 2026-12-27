@@ -51,6 +51,7 @@ async function loadXLSX() {
 
 export default function App() {
   const [status, setStatus] = useState("");
+  const [exportNote, setExportNote] = useState("");
   const [genotypes, setGenotypes] = useState(null);
   const [results, setResults] = useState([]);
   const [summary, setSummary] = useState(null);
@@ -179,7 +180,10 @@ export default function App() {
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "variants");
-      XLSX.writeFile(wb, "yourvariants.xlsx");
+      const name = `yourvariants-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(wb, name);
+      setExportNote(IS_TAURI ? `Saved to Downloads as ${name}` : `Downloaded ${name}`);
+      setTimeout(() => setExportNote(""), 6000);
     } catch (err) { setStatus(friendlyError(err)); }
   }
 
@@ -273,6 +277,7 @@ export default function App() {
       {results.length > 0 && (
         <div className="yv-controls">
           <button className="yv-btn" onClick={downloadExcel} disabled={busy}>Export .xlsx</button>
+          {exportNote && <span className="yv-note" role="status">{exportNote}</span>}
           <label className="yv-toggle">
             <input type="checkbox" checked={homOnly} onChange={(e) => setHomOnly(e.target.checked)} />
             homozygous only
@@ -454,6 +459,7 @@ html,body,#root{ margin:0; background:#0B0F12; min-height:100%; }
 .yv-bar{ position:absolute; left:0; bottom:0; height:2px; width:35%; background:#4C8DD6;
   animation:scan 1.1s ease-in-out infinite; }
 
+.yv-note{ color:#3FB68B; font-size:13px; font-family:'JetBrains Mono',monospace; }
 .yv-err{ color:#D9544D; font-size:13px; margin:12px 2px; font-family:'JetBrains Mono',monospace; }
 
 .yv-stats{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line);
